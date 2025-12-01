@@ -1,0 +1,160 @@
+================================================================================
+PROJETO: SISTEMA DE FOLHA DE PAGAMENTO COM INTERFACES
+DISCIPLINA: Programação Orientada a Objetos
+DATA: 1 de dezembro de 2025
+================================================================================
+
+DESCRIÇÃO DO PROJETO:
+---------------------
+Este projeto implementa um sistema de folha de pagamento polimórfico que 
+demonstra o uso de interfaces em Java. O sistema processa pagamentos tanto 
+para funcionários (employees) quanto para faturas (invoices) de forma 
+polimórfica através da interface Payable.
+
+
+CONCEITOS IMPLEMENTADOS:
+------------------------
+1. Interface Payable - Define o contrato para objetos que podem receber pagamentos
+2. Polimorfismo - Processamento uniforme de objetos diferentes através da interface
+3. Hierarquia de classes - Employee como classe abstrata com subclasses concretas
+4. Implementação de interface - Tanto Invoice quanto Employee implementam Payable
+
+
+ESTRUTURA DO PROJETO:
+---------------------
+
+📁 src/main/java/
+├── Payable.java                    (Interface)
+├── Invoice.java                    (Implementa Payable)
+├── Employee.java                   (Classe abstrata que implementa Payable)
+├── SalariedEmployee.java           (Funcionário assalariado)
+├── HourlyEmployee.java             (Funcionário horista)
+├── CommissionEmployee.java         (Funcionário comissionado)
+├── BasePlusCommissionEmployee.java (Funcionário comissionado + salário base)
+├── PayableInterfaceTest.java      (Teste da interface Payable)
+└── PayrollSystemTest.java          (Teste do sistema de folha)
+
+
+DESCRIÇÃO DAS CLASSES:
+----------------------
+
+1. Interface Payable (Figura 10.11)
+   - Define o método: double getPaymentAmount()
+   - Permite processar pagamentos polimorficamente
+
+2. Invoice (Figura 10.12)
+   - Representa uma fatura de mercadorias
+   - Implementa Payable
+   - getPaymentAmount() retorna: quantidade × preço unitário
+
+3. Employee (Figura 10.13)
+   - Classe abstrata que implementa Payable
+   - Armazena: nome, sobrenome, número de seguro social
+   - Não implementa getPaymentAmount() (por isso é abstrata)
+
+4. SalariedEmployee (Figura 10.14)
+   - Funcionário com salário semanal fixo
+   - getPaymentAmount() retorna: salário semanal
+
+5. HourlyEmployee
+   - Funcionário pago por hora trabalhada
+   - getPaymentAmount() calcula: horas × salário/hora (com hora extra)
+
+6. CommissionEmployee
+   - Funcionário pago por comissão sobre vendas
+   - getPaymentAmount() calcula: vendas × taxa de comissão
+
+7. BasePlusCommissionEmployee
+   - Estende CommissionEmployee
+   - getPaymentAmount() calcula: salário base + comissão
+
+
+TESTES EXECUTADOS:
+------------------
+
+✅ PayableInterfaceTest (Figura 10.15)
+   - Cria array de objetos Payable (Invoices e SalariedEmployees)
+   - Processa polimorficamente cada objeto
+   - Exibe informações e valor do pagamento
+
+✅ PayrollSystemTest (Figura 10.9)
+   - Cria objetos de todos os tipos de funcionários
+   - Processa individualmente e polimorficamente
+   - Demonstra instanceof e downcasting
+   - Aplica aumento de 10% no salário base
+
+
+RESULTADOS DA EXECUÇÃO:
+-----------------------
+
+PayableInterfaceTest:
+- Invoice 01234 (seat): $750.00
+- Invoice 56789 (tire): $319.80
+- SalariedEmployee John Smith: $800.00
+- SalariedEmployee Lisa Barnes: $1,200.00
+
+PayrollSystemTest:
+- SalariedEmployee John Smith: $800.00
+- HourlyEmployee Karen Price: $670.00
+- CommissionEmployee Sue Jones: $600.00
+- BasePlusCommissionEmployee Bob Lewis: $500.00 → $530.00 (após aumento)
+
+
+PRINCIPAIS MODIFICAÇÕES REALIZADAS:
+------------------------------------
+✓ Padronização do método getPaymentAmount() em todas as classes
+✓ Correção de HourlyEmployee para implementar getPaymentAmount()
+✓ Correção de CommissionEmployee para implementar getPaymentAmount()
+✓ Correção de BasePlusCommissionEmployee para usar super.getPaymentAmount()
+✓ Atualização de PayrollSystemTest para usar getPaymentAmount() consistentemente
+
+
+LINKS E RECURSOS:
+-----------------
+
+• Ambiente de Desenvolvimento: VS Code com Java Extension Pack
+• Compilação: javac *.java
+• Execução: java PayableInterfaceTest | java PayrollSystemTest
+
+• Código fonte disponível em:
+  c:\Users\jotavee\Desktop\PositiveQuaintCgibin\PositiveQuaintCgibin\
+
+• Alternativas online para execução:
+  - JDoodle: https://www.jdoodle.com/online-java-compiler
+  - Replit: https://replit.com/languages/java
+
+
+REFERÊNCIA BIBLIOGRÁFICA:
+-------------------------
+Deitel, Paul; Deitel, Harvey. Java: Como Programar. 8ª Edição.
+Capítulo 10 - Polimorfismo e Interfaces
+Seção 10.9 - Incorporando a Herança e as Interfaces
+
+
+OBSERVAÇÕES IMPORTANTES:
+------------------------
+1. A interface Payable permite que objetos não relacionados (Invoice e Employee)
+   sejam processados uniformemente através do polimorfismo de interface.
+
+2. O método getPaymentAmount() tem significados diferentes:
+   - Para Invoice: custo total da fatura
+   - Para Employee: vencimentos do funcionário
+
+3. A classe Employee é abstrata porque não implementa getPaymentAmount(),
+   delegando isso às suas subclasses concretas.
+
+4. Este design demonstra o poder das interfaces para criar sistemas flexíveis
+   e extensíveis, permitindo adicionar novos tipos pagáveis sem modificar
+   o código existente.
+
+
+CONCLUSÃO:
+----------
+O projeto demonstra com sucesso a implementação de interfaces em Java,
+ilustrando como classes não relacionadas podem compartilhar comportamentos
+comuns através de um contrato definido por interface, permitindo o
+processamento polimórfico em um sistema real de folha de pagamento.
+
+================================================================================
+FIM DO DOCUMENTO
+================================================================================
